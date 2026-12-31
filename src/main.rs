@@ -763,12 +763,7 @@ fn evaluate_pattern_at(
     let mut result = Vec::<char>::with_capacity(pattern.len() * 2);
     let mut p_iter = pattern.chars();
     let mut variables = HashMap::new();
-    let unique = base32::encode(
-        base32::Alphabet::Rfc4648 {
-            padding: false,
-        },
-        &unique,
-    );
+    let unique = base32::RFC4648_NOPAD.encode(&unique);
 
     variables.insert("host_id", host_id.to_string());
     variables.insert("year", format!("{:04}", now.year()));
